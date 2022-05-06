@@ -1,0 +1,24 @@
+{
+  "name": "xin/capsule",
+  "type": "library",
+  "authors": [
+    {
+      "name": "晋",
+      "email": "657306123@qq.com"
+    }
+  ],
+  "require": {
+    "xin/support": "@dev"
+  },
+  "repositories": [
+    {
+      "type": "git",
+      "url": "https://gitee.com/liuxiaojinla/support"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Xin\\Capsule\\": "src/"
+    }
+  }
+}
