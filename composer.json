@@ -8,14 +8,9 @@
     }
   ],
   "require": {
-    "xin/support": "@dev"
+    "php": ">=7.1.9",
+    "xin/support": "^1.0"
   },
-  "repositories": [
-    {
-      "type": "git",
-      "url": "https://gitee.com/liuxiaojinla/support"
-    }
-  ],
   "autoload": {
     "psr-4": {
       "Xin\\Capsule\\": "src/"
