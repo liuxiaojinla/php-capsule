@@ -32,6 +32,16 @@ abstract class Manager
     protected $customCreators = [];
 
     /**
+     * 默认的驱动键名
+     */
+    public const DEFAULT_DRIVER_KEY = 'driver';
+
+    /**
+     * 驱动的列表键名
+     */
+    public const DRIVER_CONFIG_KEY = 'drivers';
+
+    /**
      * Create a new Manager instance.
      * @param array $config
      * @noinspection PhpMissingParamTypeInspection
@@ -61,7 +71,7 @@ abstract class Manager
      */
     public function setDefaultDriver($name)
     {
-        $this->setConfig('defaults.driver', $name);
+        $this->setConfig('defaults.'.static::DEFAULT_DRIVER_KEY, $name);
     }
 
     /**
@@ -121,7 +131,7 @@ abstract class Manager
      */
     public function getDefaultDriver()
     {
-        return $this->getConfig('defaults.driver', 'default');
+        return $this->getConfig('defaults.'.static::DEFAULT_DRIVER_KEY, 'default');
     }
 
     /**
@@ -162,7 +172,7 @@ abstract class Manager
             }
         }
 
-        // 如果容器存在则返回，并且尝试给驱动实例设置容器实例
+        // 如果实例存在则返回，并且尝试给驱动实例设置容器实例
         if ($instance) {
             $this->setDriverContainer($instance);
 
@@ -193,7 +203,7 @@ abstract class Manager
      */
     protected function getDriverConfigKey()
     {
-        return 'drivers';
+        return static::DRIVER_CONFIG_KEY;
     }
 
     /**
