@@ -37,6 +37,11 @@ abstract class Manager
     public const DEFAULT_DRIVER_KEY = 'driver';
 
     /**
+     * 默认的驱动类型
+     */
+    public const DEFAULT_DRIVER_VALUE = 'default';
+
+    /**
      * 驱动的列表键名
      */
     public const DRIVER_CONFIG_KEY = 'drivers';
@@ -71,7 +76,7 @@ abstract class Manager
      */
     public function setDefaultDriver($name)
     {
-        $this->setConfig('defaults.'.static::DEFAULT_DRIVER_KEY, $name);
+        $this->setConfig('defaults.' . static::DEFAULT_DRIVER_KEY, $name);
     }
 
     /**
@@ -131,7 +136,7 @@ abstract class Manager
      */
     public function getDefaultDriver()
     {
-        return $this->getConfig('defaults.'.static::DEFAULT_DRIVER_KEY, 'default');
+        return $this->getConfig('defaults.' . static::DEFAULT_DRIVER_KEY, static::DEFAULT_DRIVER_VALUE);
     }
 
     /**

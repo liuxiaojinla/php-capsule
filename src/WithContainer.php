@@ -2,7 +2,9 @@
 
 namespace Xin\Capsule;
 
+use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
+use Psr\Container\NotFoundExceptionInterface;
 
 trait WithContainer
 {
@@ -28,12 +30,12 @@ trait WithContainer
 		$this->container = $container;
 	}
 
-	/**
-	 * 生成类实例
-	 * @param string $class
-	 * @param array $args
-	 * @return mixed
-	 */
+    /**
+     * 生成类实例
+     * @param string $class
+     * @param array $args
+     * @return mixed
+     */
 	protected function makeClassInstance($class, $args = [])
 	{
 		if (method_exists($this->container, 'make')) {
