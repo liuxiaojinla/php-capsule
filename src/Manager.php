@@ -153,7 +153,7 @@ abstract class Manager
 
         // 检查驱动配置是否存在，如果不存在则需要抛出异常，由上层调用者进行接管异常并处理
         if (is_null($config)) {
-            throw new InvalidArgumentException(class_basename(get_class()) . " driver config [{$name}] is not defined.");
+            throw new InvalidArgumentException(static::class . " driver config [" . $this->getDriverConfigKey() . "{$name}] is not defined.");
         }
 
         $instance = null;
@@ -186,7 +186,7 @@ abstract class Manager
 
 
         throw new InvalidArgumentException(
-            class_basename(get_class()) . " driver [{$driver}] for [{$name}] is not defined."
+            "The [$driver] driver in the [" . $this->getDriverConfigKey() . ".{$name}] configuration of " . static::class . " is not implemented."
         );
     }
 
