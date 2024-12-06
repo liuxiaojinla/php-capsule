@@ -32,4 +32,18 @@ trait WithConfig
 		}
 	}
 
+	/**
+	 * 指定配置是否存在
+	 *
+	 * @param string $key
+	 * @return bool
+	 */
+	public function hasConfig($key = null)
+	{
+		if ($key == null) {
+			return !empty($this->config);
+		}
+
+		return Arr::has($this->config, $key);
+	}
 }

@@ -16,6 +16,7 @@ trait WithCache
 	 * @var callable
 	 */
 	protected static $defaultCacheResolver;
+
 	/**
 	 * @var CacheInterface
 	 */
