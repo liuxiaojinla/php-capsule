@@ -39,6 +39,7 @@ trait WithContainer
 	protected function makeClassInstance($abstract, $args = [])
 	{
 		$container = $this->getContainer();
+
 		if (method_exists($container, 'make')) {
 			return $container->make($abstract, $args);
 		}

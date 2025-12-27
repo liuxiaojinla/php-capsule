@@ -1,7 +1,7 @@
 {
   "name": "xin/capsule",
   "type": "library",
-  "description": "快速开始你的应用开发。内置基础驱动管理器、服务等通用控件，开发你的多驱动类包吧。",
+  "description": "开发多驱动基础类包，内置基础驱动管理器，服务等通用基础类。",
   "authors": [
     {
       "name": "晋",

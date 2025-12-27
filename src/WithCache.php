@@ -23,15 +23,6 @@ trait WithCache
 	protected $cache;
 
 	/**
-	 * 设置缓存默认缓存解析器
-	 * @param callable $cacheResolver
-	 */
-	public static function setDefaultCacheResolver(callable $cacheResolver)
-	{
-		static::$defaultCacheResolver = $cacheResolver;
-	}
-
-	/**
 	 * 获取缓存器
 	 * @return CacheInterface
 	 */
@@ -42,6 +33,15 @@ trait WithCache
 		}
 
 		return $this->cache;
+	}
+
+	/**
+	 * 设置缓存器
+	 * @param CacheInterface $cache
+	 */
+	public function setCache(CacheInterface $cache)
+	{
+		$this->cache = $cache;
 	}
 
 	/**
@@ -58,12 +58,11 @@ trait WithCache
 	}
 
 	/**
-	 * 设置缓存器
-	 * @param CacheInterface $cache
+	 * 设置缓存默认缓存解析器
+	 * @param callable $cacheResolver
 	 */
-	public function setCache(CacheInterface $cache)
+	public static function setDefaultCacheResolver(callable $cacheResolver)
 	{
-		$this->cache = $cache;
+		static::$defaultCacheResolver = $cacheResolver;
 	}
-
 }
